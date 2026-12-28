@@ -136,3 +136,18 @@ Policy risks to clear before submitting
 - [ ] Confirm the rights to the `Authenticator Reference` design: Play's Impersonation policy removes apps that copy another app's look
 - [ ] Keep third-party brand logos (Simple Icons) and the name "Google Authenticator" out of the app name, icon and screenshots; in the description, mention Google Authenticator import only as a fact, with no implied affiliation
 - [ ] After publishing on Play: add the Play Store link to the "Share App" text (it links the website for now)
+
+## Phase 10 — Immersive 3D website (blue brand), branch `redesign-3d`
+Brief: `docs/REDESIGN_3D_PLAN.md`, references in `blender/references/`. Report: `docs/REDESIGN_3D_REPORT.md`.
+Owner decisions (28 December 2026): static site with vanilla JS + Three.js + GSAP (no Laravel/Vue/Pinia), Reference A hero copy, work on a git branch.
+- [x] Audit: existing site, deploy workflow, download metadata, privacy page; security claims checked in the app source
+- [x] Real app screenshots with fictional demo data (emulator): 2FA, Passwords, Category, Settings, Backup
+- [x] Blender: 9 assets, shared materials, 8 animation clips, master .blend, GLB exports (`blender/`)
+- [x] Baked studio environment map; Meshopt-compressed models (833 KB in total)
+- [x] Website in `web/` (Vite -> `site/`): one canvas, scroll-scrubbed GSAP timeline, quality tiers, static fallback, pause control
+- [x] Cycles posters for every chapter (fallback), posed from the live choreography
+- [x] Acceptance checks: `cd web && npm test`
+- [ ] Owner review and approval of the redesign
+- [ ] One-time server change before publishing: new CSP and gzip lines in the live vhost (`deploy/DEPLOYMENT.md`)
+- [ ] Benchmark on real phones (mid-range and low-end) and adjust tiers if needed
+- [ ] Publish with `deploy/publish.sh`, then merge `redesign-3d` into `main`

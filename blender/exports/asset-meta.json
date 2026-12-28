@@ -1,0 +1,121 @@
+{
+  "phone": {
+    "width": 0.0745,
+    "height": 0.1625,
+    "depth": 0.0088,
+    "screen": {
+      "width": 0.0692,
+      "height": 0.15377777777777776,
+      "centerY": 0.08125,
+      "frontZ": 0.00474,
+      "aspect": "9:20"
+    }
+  },
+  "pedestal": {
+    "top": 0.026,
+    "radius": 0.0955
+  },
+  "otpCards": {
+    "rows": [
+      0.08765740740740742,
+      0.06811481481481481,
+      0.048572222222222225
+    ],
+    "clip": "CardSpread",
+    "faceSize": [
+      0.09999999999999999,
+      0.026
+    ]
+  },
+  "vault": {
+    "radius": 0.096,
+    "clip": "VaultOpen",
+    "frontY": 0.04600000014901161
+  },
+  "categoryCards": {
+    "labels": [
+      "Login",
+      "Credit Card",
+      "Notes",
+      "Identities"
+    ],
+    "clip": "VaultOpen"
+  },
+  "shield": {
+    "width": 0.15,
+    "height": 0.178,
+    "coreCenter": [
+      0,
+      0.012
+    ],
+    "coreFrontZ": 0.032,
+    "clip": "ShieldAssemble"
+  },
+  "fingerprint": {
+    "clip": "FingerprintPulse"
+  },
+  "enclosure": {
+    "baseTop": 0.02,
+    "clip": "EnclosureForm"
+  },
+  "capsule": {
+    "radius": 0.048,
+    "height": 0.088,
+    "blockStart": [
+      -0.16500000655651093,
+      -0.012000000104308128,
+      0.08799999952316284
+    ],
+    "clip": "BackupSeal"
+  },
+  "clips": {
+    "PhoneReveal": 56,
+    "CardSpread": 54,
+    "VaultOpen": 90,
+    "EnclosureForm": 80,
+    "ShieldAssemble": 64,
+    "FingerprintPulse": 40,
+    "BackupSeal": 96,
+    "FinalReveal": 54
+  },
+  "fps": 30,
+  "units": "metres; glTF Y-up; models face +Z",
+  "exports": {
+    "phone": {
+      "triangles": 15366,
+      "bytes": 440600
+    },
+    "logo": {
+      "triangles": 1164,
+      "bytes": 50064
+    },
+    "otp-cards": {
+      "triangles": 7626,
+      "bytes": 180176
+    },
+    "vault": {
+      "triangles": 18956,
+      "bytes": 538408
+    },
+    "category-cards": {
+      "triangles": 3000,
+      "bytes": 83956
+    },
+    "shield": {
+      "triangles": 7332,
+      "bytes": 238656
+    },
+    "fingerprint": {
+      "triangles": 6368,
+      "bytes": 185252
+    },
+    "enclosure": {
+      "triangles": 6636,
+      "bytes": 237508
+    },
+    "backup-capsule": {
+      "triangles": 12156,
+      "bytes": 347460
+    }
+  }
+}

@@ -48,9 +48,32 @@ the vhost later, install the file by hand and re-run the certbot command to rest
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. `./gradlew testDebugUnitTest lintRelease assembleRelease bundleRelease`
-3. In `site/index.html`, update the version, size, APK file name and SHA-256 in the download
-   section (`sha256sum app/build/outputs/apk/release/app-release.apk`).
+3. Build the website: `cd web && npm ci && npm run build && npm test`. Since the 3D redesign,
+   `site/` is generated from `web/`; the build reads the version from `app/build.gradle.kts`,
+   computes the size and SHA-256 of `app/build/outputs/apk/release/app-release.apk` and takes
+   the certificate fingerprint from `publish.sh`, so nothing is typed by hand. Do not edit
+   `site/` directly. (`web/README.md` covers the 3D asset pipeline.)
 4. `bash deploy/publish.sh` from the project root in Git Bash.
+
+### One-time server change for the 3D website
+
+The redesigned home page runs its own scripts. The live vhost still sends the old header
+`Content-Security-Policy: default-src 'none'; style-src 'self'; …`, which blocks every script.
+The page then still works (static posters, plain links, the menu links shown inline), but the
+3D scene never starts. Before the first publish of the redesign, edit the installed vhost on
+the server (certbot has changed it, so do not overwrite it with the repository file) and copy
+these lines from `deploy/nginx/authenticator.conf`:
+
+- the `add_header Content-Security-Policy …` line (adds `script-src 'self' 'wasm-unsafe-eval'`,
+  `img-src 'self' blob:`, `connect-src 'self' blob:`),
+- the `gzip_types …` line (adds JavaScript),
+- the two nested `location ~* \.glb$` / `\.hdr$` blocks inside `location ^~ /assets/`.
+
+```bash
+ssh xponent 'sudoedit /etc/nginx/sites-available/authenticator'   # or nano as root
+ssh xponent 'nginx -t && systemctl reload nginx'
+curl -sI https://authenticator.salidumay.com/ | grep -i content-security-policy
+```
 
 `publish.sh` refuses to publish an APK that is not signed with the release certificate, or a
 page whose SHA-256 or file name does not match the APK being uploaded. It switches the
@@ -71,4 +94,5 @@ restore the matching page.
 ```bash
 curl -sI https://authenticator.salidumay.com/downloads/authenticator-latest.apk   # 200, APK MIME, Content-Length
 curl -s  https://authenticator.salidumay.com/downloads/authenticator-<version>.apk | sha256sum
+curl -sI https://authenticator.salidumay.com/assets/models/phone.glb               # 200, model/gltf-binary
 ```

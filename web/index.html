@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Authenticator — offline two-factor codes for Android</title>
+  <meta name="description" content="A free, offline two-factor authentication app for Android with an encrypted password vault and password-protected backups. No account, no ads, no internet permission.">
+  <meta name="theme-color" content="#F0F8FF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Authenticator — Security without compromise">
+  <meta property="og:description" content="Verification codes, saved logins and backup controls that stay on your phone.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fallback/hero-760.webp" as="image" type="image/webp" media="(max-width: 860px)">
+  <link rel="preload" href="assets/fallback/hero.webp" as="image" type="image/webp" media="(min-width: 861px)">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M6 10.2h12v7.3a1.5 1.5 0 0 1-1.5 1.5H15v2.4a1.3 1.3 0 0 1-2.6 0V19h-.8v2.4a1.3 1.3 0 0 1-2.6 0V19H7.5A1.5 1.5 0 0 1 6 17.5z"/><path d="M6 9.4a6 5.2 0 0 1 12 0z"/><rect x="3" y="10.2" width="2.4" height="6.6" rx="1.2"/><rect x="18.6" y="10.2" width="2.4" height="6.6" rx="1.2"/></g><path d="M8.4 4.6l1.1 1.8M15.6 4.6l-1.1 1.8" stroke-width="1.2"/><g fill="#fff" stroke="none"><circle cx="9.6" cy="7.6" r=".8"/><circle cx="14.4" cy="7.6" r=".8"/></g></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 12.8a7.6 7.6 0 0 1 10 0M10 16a3.2 3.2 0 0 1 4 0M4 4l16 16"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.1 8.4-7.5 9.5-4.4-1.1-7.5-4.9-7.5-9.5V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19v1M20 14v1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h8.5M17.5 12v3M20.5 12v2.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M6.5 7l1 12.5h9l1-12.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6.5 17.5A8 8 0 0 1 5 12a7 7 0 0 1 14 0v1"/><path d="M9 19.5a10 10 0 0 1-1-4.5v-3a4 4 0 0 1 8 0v3c0 1.6-.3 3.2-.9 4.6"/><path d="M12 12v3c0 2 .4 3.8 1.2 5.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 12S6.8 6 12 6c1.6 0 3 .5 4.3 1.2M20.5 12S17.2 18 12 18c-1.6 0-3-.5-4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M4 4l16 16"/></symbol>
+    <symbol id="i-cloud-up" viewBox="0 0 24 24"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .5-8.57A6 6 0 0 0 6.1 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M12 16v-5.2M9.8 13l2.2-2.2 2.2 2.2"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.2h3.2"/><path d="M12 8.5V12l2.5 1.5"/></symbol>
+    <symbol id="i-file-warn" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M12 11v4M12 17.6v.4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0l-5-5m5 5l-5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"><span class="swoosh swoosh--a"></span><span class="swoosh swoosh--b"></span><span class="swoosh swoosh--c"></span></div>
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="40" height="40">Authenticator</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#backup">Backup</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li class="nav-cta-item"><a class="btn btn--primary btn--sm" href="#download">Get the app</a></li>
+      </ul>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="visually-hidden">Menu</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: Reference A -->
+    <section class="chapter chapter--hero" id="top" data-chapter="hero" aria-labelledby="hero-title">
+      <div class="chapter__pin">
+        <div class="chapter__text hero-text">
+          <h1 class="display" id="hero-title">Security without compromise.</h1>
+          <p class="hero-lead">Your accounts. Your device. Your control.</p>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="#download"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-android"/></svg>Download for Android</a>
+            <a class="btn btn--light btn--lg" href="privacy.html">Privacy policy</a>
+          </div>
+          <ul class="proof" aria-label="At a glance">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg>Offline by design</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-block"/></svg>No ads or tracking</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Encrypted vault</li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="hero" role="img" aria-label="An Android phone showing the Authenticator 2FA screen, standing on a white pedestal in front of a glass shield">
+          <img class="stage__poster" src="assets/fallback/hero.webp" srcset="assets/fallback/hero-760.webp 760w, assets/fallback/hero.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" fetchpriority="high">
+          <div class="scene-loader" hidden><span class="scene-loader__ring"></span><span class="visually-hidden" aria-live="polite">Loading the 3D scene</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2FA -->
+    <section class="chapter" id="features" data-chapter="twofa" aria-labelledby="twofa-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Two-factor codes</p>
+          <h2 class="h2" id="twofa-title">Every second. Secure.</h2>
+          <p class="lead">Each account shows its service, sign-in name and code, with a ring counting down to the next one. Copy a code with one tap; the clipboard clears itself after 30 seconds.</p>
+          <ul class="specs">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>TOTP and HOTP · SHA-1, SHA-256 and SHA-512 · 6 or 8 digits</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span>Add accounts by scanning a QR code, from a photo, by entering the key, or by importing Google Authenticator transfer codes</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Search, sort, favourites and categories</span></li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="twofa" role="img" aria-label="Three glass account cards with six-digit codes and countdown rings lift off the phone's 2FA screen">
+          <img class="stage__poster" src="assets/fallback/twofa.webp" srcset="assets/fallback/twofa-760.webp 760w, assets/fallback/twofa.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Passwords -->
+    <section class="chapter" id="passwords" data-chapter="passwords" aria-labelledby="passwords-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Password vault</p>
+          <h2 class="h2" id="passwords-title">Everything important. Protected.</h2>
+          <p class="lead">Keep logins, credit cards, notes and identities in an encrypted vault, organised by category and favourites. Generate strong passwords and copy fields without showing them.</p>
+          <ul class="specs">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Every field encrypted with AES-256-GCM; only item names stay searchable</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>Categories, favourites and a login-service picker</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span>Deleted items wait 30 days in Recently Deleted</span></li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="passwords" role="img" aria-label="A round vault door swings open beside the phone, revealing glass cards for logins, credit cards, notes and identities">
+          <img class="stage__poster" src="assets/fallback/passwords.webp" srcset="assets/fallback/passwords-760.webp 760w, assets/fallback/passwords.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Offline privacy -->
+    <section class="chapter" id="privacy" data-chapter="privacy" aria-labelledby="privacy-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Offline by design</p>
+          <h2 class="h2" id="privacy-title">Your data stays yours.</h2>
+          <p class="lead">Authenticator has no internet permission, no account, no ads and no tracking. Codes are generated and your vault is opened on the phone itself.</p>
+          <ul class="specs">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg><span>Works in flight mode: codes need only the phone's clock</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span>Permissions: the camera for QR codes, and fingerprint or face unlock</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Backups and exports are files you save yourself, to a place you pick</span></li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="privacy" role="img" aria-label="The phone stands inside a glass case on a white base; crossed-out Wi-Fi and mobile data symbols fade away">
+          <img class="stage__poster" src="assets/fallback/privacy.webp" srcset="assets/fallback/privacy-760.webp 760w, assets/fallback/privacy.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="chapter" id="security" data-chapter="security" aria-labelledby="security-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Security</p>
+          <h2 class="h2" id="security-title">Built to protect.</h2>
+          <p class="lead">Two separate safeguards: a lock that opens only for you, and encryption that keeps your data unreadable without it.</p>
+          <ul class="specs">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-fingerprint"/></svg><span><b>App lock.</b> Your fingerprint, face or screen lock, enforced by an authentication-bound Android Keystore key, with auto-lock after a delay you choose</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Encryption.</b> Secret keys and vault fields are sealed with AES-256-GCM under a key wrapped by the Android Keystore</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg><span>Codes hide when you leave the app; screenshots and the recent-apps preview are blocked by default</span></li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="security" role="img" aria-label="Blue and silver shield segments assemble in front of the phone around a glowing fingerprint">
+          <img class="stage__poster" src="assets/fallback/security.webp" srcset="assets/fallback/security-760.webp 760w, assets/fallback/security.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Backup -->
+    <section class="chapter" id="backup" data-chapter="backup" aria-labelledby="backup-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Backup</p>
+          <h2 class="h2" id="backup-title">Back up on your terms.</h2>
+          <p class="lead">Choose what to include, protect the file with your own password and save it to Google Drive or any folder the system picker offers, once or kept up to date automatically.</p>
+          <ul class="specs">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-cloud-up"/></svg><span><b>Encrypted backup.</b> AES-256-GCM, key derived with PBKDF2-HMAC-SHA256 (600,000 iterations)</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-restore"/></svg><span><b>Restore.</b> See a preview first, then skip or replace duplicates</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-file-warn"/></svg><span><b>CSV export is separate.</b> Logins only, in plain text, behind a warning: treat the file as unencrypted</span></li>
+          </ul>
+        </div>
+        <div class="stage" data-stage="backup" role="img" aria-label="Glass blocks flow from the phone into a white storage capsule with a padlock, which seals its lid">
+          <img class="stage__poster" src="assets/fallback/backup.webp" srcset="assets/fallback/backup-760.webp 760w, assets/fallback/backup.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="chapter chapter--download" id="download" data-chapter="download" aria-labelledby="download-title">
+      <div class="chapter__pin">
+        <div class="chapter__text">
+          <p class="eyebrow">Get the app</p>
+          <h2 class="h2" id="download-title">Take control of your digital security.</h2>
+          <p class="lead">Free, with no ads and no account. Version {{APK_VERSION}} · {{APK_SIZE}} · Android 8.0 or later.</p>
+          <div class="actions">
+            <a class="btn btn--primary btn--lg" href="downloads/{{APK_FILE}}" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download APK</a>
+            <a class="btn btn--light btn--lg" href="#install">How to install</a>
+          </div>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Coming soon to Google Play</p>
+        </div>
+        <div class="stage" data-stage="download" role="img" aria-label="Three phones showing the app's 2FA, Passwords and Settings screens, the centre one on a white pedestal">
+          <img class="stage__poster" src="assets/fallback/download.webp" srcset="assets/fallback/download-760.webp 760w, assets/fallback/download.webp 1320w" sizes="(max-width: 860px) 94vw, 58vw" width="1320" height="1200" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="container install-grid">
+        <div class="card glass">
+          <h2 class="h3" id="install-title">Install in three steps</h2>
+          <ol class="steps">
+            <li>Tap <b>Download APK</b> on your Android phone, then open the downloaded file.</li>
+            <li>If Android asks, allow your browser to install unknown apps.</li>
+            <li>Tap <b>Install</b>. Google Play Protect may offer to scan the app first, which is normal for apps installed from outside the Play Store.</li>
+          </ol>
+          <p class="support"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Questions or feedback? Email <a href="mailto:support@omaykan.com">support@omaykan.com</a>.</span></p>
+        </div>
+        <div class="card glass">
+          <h2 class="h3">Check the download</h2>
+          <p>SHA-256 of <code>{{APK_FILE}}</code>:</p>
+          <p class="hash">{{APK_SHA256}}</p>
+          <p>Signing certificate SHA-256:</p>
+          <p class="hash">{{CERT_SHA256}}</p>
+          <p class="fine">Android only installs updates signed with this same certificate, so later versions from this page update the app in place.</p>
+          <a class="text-link" href="privacy.html">Read the privacy policy <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="34" height="34">Authenticator</a>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#backup">Backup</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul>
+      <p class="footer-note">© {{YEAR}} Authenticator. This website uses no cookies, analytics or external resources. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
+    </div>
+  </footer>
+
+  <button class="motion-toggle" type="button" aria-pressed="false" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span class="motion-toggle__label">Pause 3D</span>
+  </button>
+</body>
+</html>
