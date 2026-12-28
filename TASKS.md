@@ -147,7 +147,8 @@ Owner decisions (28 December 2026): static site with vanilla JS + Three.js + GSA
 - [x] Website in `web/` (Vite -> `site/`): one canvas, scroll-scrubbed GSAP timeline, quality tiers, static fallback, pause control
 - [x] Cycles posters for every chapter (fallback), posed from the live choreography
 - [x] Acceptance checks: `cd web && npm test`
-- [ ] Owner review and approval of the redesign
-- [ ] One-time server change before publishing: new CSP and gzip lines in the live vhost (`deploy/DEPLOYMENT.md`)
+- [x] Owner approval (28 December 2026)
+- [x] Live vhost updated (CSP, gzip, .glb/.hdr types); previous file kept at `/root/nginx-backups/authenticator.20261228-074350` on the VPS
 - [ ] Benchmark on real phones (mid-range and low-end) and adjust tiers if needed
-- [ ] Publish with `deploy/publish.sh`, then merge `redesign-3d` into `main`
+- [x] Published with `deploy/publish.sh` (28 December 2026); verified over HTTPS: CSP served, scene live in Chrome, no CSP violations or other-origin requests, APK SHA-256 matches. Previous release `20261223-161650` kept for rollback
+- [x] `redesign-3d` merged into `main`; pushed to github.com/colewan-design/authenticator-free
