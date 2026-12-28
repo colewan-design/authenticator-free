@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_blue">#1268FF</color>
+    <!-- Adaptive launcher icon background: the logo mark is drawn in its own blue on white. -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="window_background">#F6F9FF</color>
+</resources>

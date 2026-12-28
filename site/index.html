@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Authenticator — offline two-factor codes for Android</title>
+  <meta name="description" content="A free, offline two-factor authentication app for Android with an encrypted password vault and password-protected backups. No account, no ads, no internet permission.">
+  <meta name="theme-color" content="#1268FF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Authenticator — offline two-factor codes for Android">
+  <meta property="og:description" content="Verification codes, saved logins and backup controls that stay on your phone.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-blue" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+        <stop offset="0" stop-color="#6AA6FF"/>
+        <stop offset="1" stop-color="#0A4FD1"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-cloud-up" viewBox="0 0 24 24"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .5-8.57A6 6 0 0 0 6.1 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M12 16v-5.2M9.8 13l2.2-2.2 2.2 2.2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .5-8.57A6 6 0 0 0 6.1 9.1 4.7 4.7 0 0 0 7 18.5z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.1 8.4-7.5 9.5-4.4-1.1-7.5-4.9-7.5-9.5V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6" stroke-width="3.2" stroke-dasharray="2.98 2.99" stroke-linecap="butt"/><circle cx="12" cy="12" r="5.4"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></g></symbol>
+    <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8h13m0 0l-3.5-3.5M18 8l-3.5 3.5M19 16H6m0 0l3.5-3.5M6 16l3.5 3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4 10-10a2.1 2.1 0 0 1 3 3l-10 10z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M6.5 14.5h4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5a2.8 2.8 0 0 1 5.4 0M13.5 10h4.5M13.5 13.5h4.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0l6-6m-6 6l6 6"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M4 9.5a12 12 0 0 1 16 0M7 12.8a7.6 7.6 0 0 1 10 0M10 16a3.2 3.2 0 0 1 4 0M4 4l16 16"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6.5 17.5A8 8 0 0 1 5 12a7 7 0 0 1 14 0v1"/><path d="M9 19.5a10 10 0 0 1-1-4.5v-3a4 4 0 0 1 8 0v3c0 1.6-.3 3.2-.9 4.6"/><path d="M12 12v3c0 2 .4 3.8 1.2 5.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3.5 12S6.8 6 12 6c1.6 0 3 .5 4.3 1.2M20.5 12S17.2 18 12 18c-1.6 0-3-.5-4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M4 4l16 16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0l-5-5m5 5l-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-status" viewBox="0 0 60 12">
+      <rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/>
+      <rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/>
+      <rect x="9" y="3" width="3" height="8" rx="1" fill="currentColor"/>
+      <rect x="13.5" y="1" width="3" height="10" rx="1" fill="currentColor"/>
+      <path d="M21.5 5a8 8 0 0 1 11 0M24 7.6a4.4 4.4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="27" cy="10" r="1.3" fill="currentColor"/>
+      <rect x="38.5" y="1.5" width="18" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+      <rect x="40.3" y="3.3" width="14.4" height="5.4" rx="1.4" fill="currentColor"/>
+      <rect x="57.6" y="4.4" width="1.6" height="3.2" rx=".8" fill="currentColor" opacity=".6"/>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"><span class="swoosh swoosh--a"></span><span class="swoosh swoosh--b"></span></div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="34" height="34">Authenticator</a>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#backup">Backup</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#download">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero — reference: "Project overview" -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Authenticator / for Android</p>
+          <h1 class="display" id="hero-title">Offline <span class="nowrap">two-factor</span> codes</h1>
+          <p class="lead">An Android app for verification codes, saved logins and backup controls. No account, no ads and no internet permission.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#download"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
+            <a class="btn btn--glass" href="privacy.html">Read the privacy policy</a>
+          </div>
+          <ul class="facts">
+            <li class="fact glass">
+              <span class="fact-icon"><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
+              <p class="fact-label">Network</p>
+              <p class="fact-value">No internet permission</p>
+            </li>
+            <li class="fact glass">
+              <span class="fact-icon"><svg class="ico" aria-hidden="true"><use href="#i-block"/></svg></span>
+              <p class="fact-label">Ads and tracking</p>
+              <p class="fact-value">None</p>
+            </li>
+            <li class="fact glass">
+              <span class="fact-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <p class="fact-label">Vault and backups</p>
+              <p class="fact-value">AES-256-GCM encryption</p>
+            </li>
+          </ul>
+          <p class="hero-note">Free · Android 8.0 or later · Coming soon to Google Play</p>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 440 420" role="img" aria-label="A glass shield with a keyhole and a key, resting on a white pedestal">
+            <defs>
+              <linearGradient id="sh-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#B4D2FF"/>
+                <stop offset=".45" stop-color="#3D8BFF"/>
+                <stop offset="1" stop-color="#0A4FD1"/>
+              </linearGradient>
+              <linearGradient id="sh-face" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#E0ECFF"/>
+              </linearGradient>
+              <linearGradient id="sh-hole" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2F7BFF"/>
+                <stop offset="1" stop-color="#0A4FD1"/>
+              </linearGradient>
+              <radialGradient id="orb-g" cx=".35" cy=".3" r=".75">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset=".45" stop-color="#DAD5FF"/>
+                <stop offset="1" stop-color="#9FB0F2"/>
+              </radialGradient>
+              <linearGradient id="ped-top" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#EEF2F9"/>
+              </linearGradient>
+              <linearGradient id="ped-side" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#E9EEF7"/>
+                <stop offset="1" stop-color="#D3DBEA"/>
+              </linearGradient>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="key-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#EEF4FF"/>
+                <stop offset="1" stop-color="#8FB6FF"/>
+              </linearGradient>
+              <clipPath id="sh-clip">
+                <path transform="translate(-71.6 -100.8) scale(5.4)" d="M54,27 L76,35 L76,52 C76,66.5 66.6,78.6 54,82 C41.4,78.6 32,66.5 32,52 L32,35 Z"/>
+              </clipPath>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1E4FB8" flood-opacity=".28"/>
+              </filter>
+            </defs>
+            <circle cx="220" cy="190" r="190" fill="url(#glow)"/>
+            <!-- pedestals -->
+            <path d="M90 352v24a130 24 0 0 0 260 0v-24z" fill="url(#ped-side)"/>
+            <ellipse cx="220" cy="352" rx="130" ry="24" fill="url(#ped-top)"/>
+            <path d="M318 384v14a58 12 0 0 0 116 0v-14z" fill="url(#ped-side)"/>
+            <ellipse cx="376" cy="384" rx="58" ry="12" fill="url(#ped-top)"/>
+            <!-- shield -->
+            <g filter="url(#soft)">
+              <path transform="translate(-71.6 -100.8) scale(5.4)" d="M54,27 L76,35 L76,52 C76,66.5 66.6,78.6 54,82 C41.4,78.6 32,66.5 32,52 L32,35 Z" fill="url(#sh-edge)"/>
+            </g>
+            <g clip-path="url(#sh-clip)">
+              <path d="M96 60 L196 30 L120 360 L80 360 Z" fill="#FFFFFF" opacity=".22"/>
+            </g>
+            <path transform="translate(-23 -49.5) scale(4.5)" d="M54,27 L76,35 L76,52 C76,66.5 66.6,78.6 54,82 C41.4,78.6 32,66.5 32,52 L32,35 Z" fill="url(#sh-face)"/>
+            <path transform="translate(-23 -49.5) scale(4.5)" d="M54,27 L76,35 L76,52 C76,66.5 66.6,78.6 54,82 C41.4,78.6 32,66.5 32,52 L32,35 Z" fill="none" stroke="#FFFFFF" stroke-width=".5" opacity=".9"/>
+            <!-- keyhole -->
+            <circle cx="220" cy="172" r="25" fill="url(#sh-hole)"/>
+            <path d="M207 188h26l7 58q0 6-6 6h-28q-6 0-6-6z" fill="url(#sh-hole)"/>
+            <!-- orb -->
+            <circle cx="84" cy="318" r="36" fill="url(#orb-g)"/>
+            <ellipse cx="72" cy="303" rx="11" ry="7" fill="#FFFFFF" opacity=".8"/>
+            <!-- key -->
+            <g transform="translate(-4 8) rotate(25 376 300)" opacity=".96">
+              <circle cx="376" cy="236" r="25" fill="none" stroke="url(#key-g)" stroke-width="14"/>
+              <circle cx="376" cy="236" r="32" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".85"/>
+              <rect x="361" y="264" width="30" height="10" rx="5" fill="url(#key-g)"/>
+              <rect x="370" y="270" width="12" height="94" rx="6" fill="url(#key-g)"/>
+              <rect x="372.5" y="278" width="2.5" height="80" rx="1.25" fill="#FFFFFF" opacity=".7"/>
+              <path d="M380 316h20a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-20z" fill="url(#key-g)"/>
+              <path d="M380 338h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-14z" fill="url(#key-g)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature cards — reference: "The design challenge" -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Authenticator / everyday sign-ins</p>
+          <h2 class="h2" id="features-title">Made for the moment you sign in</h2>
+          <p class="lead">Find the right account, read the next code and keep your information organised.</p>
+        </div>
+        <ul class="cards-3">
+          <li class="feature glass">
+            <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3>Find the right account</h3>
+            <p>Search by a familiar name, with service icons and clear labels.</p>
+          </li>
+          <li class="feature glass">
+            <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Read the next code</h3>
+            <p>Large digits, a countdown ring and a one-tap copy action.</p>
+          </li>
+          <li class="feature glass">
+            <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-cloud-up"/></svg></span>
+            <h3>Manage saved information</h3>
+            <p>Categories, favourites and backup controls you can see.</p>
+          </li>
+        </ul>
+        <p class="intent"><span><b>Standards:</b> TOTP and HOTP · SHA-1, SHA-256 and SHA-512 · 6 or 8 digits</span></p>
+      </div>
+    </section>
+
+    <!-- Annotated home screen — reference: "The code experience" -->
+    <section class="section" id="codes" aria-labelledby="codes-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Authenticator / 2FA</p>
+          <h2 class="h2" id="codes-title">The code experience</h2>
+          <p class="lead">Recognition, timing and action on one screen.</p>
+        </div>
+
+        <div class="stage stage--home">
+          <div class="phone" role="img" aria-label="The app's 2FA screen: a blue header with a search bar, a 2FA Guide card and three accounts, each with a six-digit code and a countdown ring">
+            <div class="phone-bezel">
+              <div class="screen">
+                <div class="island"></div>
+                <div class="app-header">
+                  <div class="status status--light">
+                    <span class="status-time">9:41</span>
+                    <svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg>
+                  </div>
+                  <div class="app-bar">
+                    <span class="app-bar-icon"><svg class="ico"><use href="#i-doc"/></svg></span>
+                    <span class="app-bar-title">Password Authenticator</span>
+                  </div>
+                  <div class="welcome">
+                    <span class="welcome-small">Welcome to</span>
+                    <span class="welcome-big">Authenticator 👋</span>
+                  </div>
+                  <div class="app-search"><svg class="ico"><use href="#i-search"/></svg><span>Search...</span></div>
+                </div>
+                <div class="app-body">
+                  <div class="guide">
+                    <span class="guide-info">i</span>
+                    <span><span class="guide-title">2FA Guide</span><span class="guide-sub">Detailed 2FA Guides for you</span></span>
+                    <span class="switch"></span>
+                  </div>
+                  <div class="list-label">Authentications</div>
+                  <div class="acct">
+                    <div class="acct-top">
+                      <span class="acct-logo acct-logo--blue"><svg class="ico"><use href="#i-briefcase"/></svg></span>
+                      <span><span class="acct-name">Work account</span><span class="acct-domain">work.example.com</span></span>
+                      <span class="ring"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9155"/><circle class="ring-fill" cx="18" cy="18" r="15.9155" stroke-dasharray="80 100"/></svg><span class="ring-num">24</span></span>
+                    </div>
+                    <div class="acct-bottom">
+                      <span class="acct-code">286 919</span>
+                      <span class="acct-actions"><span class="acct-action"><svg class="ico"><use href="#i-copy"/></svg></span><span class="acct-action"><svg class="ico"><use href="#i-edit"/></svg></span></span>
+                    </div>
+                  </div>
+                  <div class="acct">
+                    <div class="acct-top">
+                      <span class="acct-logo acct-logo--orange"><svg class="ico"><use href="#i-mail"/></svg></span>
+                      <span><span class="acct-name">Personal email</span><span class="acct-domain">mail.example.com</span></span>
+                      <span class="ring"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9155"/><circle class="ring-fill" cx="18" cy="18" r="15.9155" stroke-dasharray="57 100"/></svg><span class="ring-num">17</span></span>
+                    </div>
+                    <div class="acct-bottom">
+                      <span class="acct-code">593 104</span>
+                      <span class="acct-actions"><span class="acct-action"><svg class="ico"><use href="#i-copy"/></svg></span><span class="acct-action"><svg class="ico"><use href="#i-edit"/></svg></span></span>
+                    </div>
+                  </div>
+                  <div class="acct">
+                    <div class="acct-top">
+                      <span class="acct-logo acct-logo--violet"><svg class="ico"><use href="#i-cloud"/></svg></span>
+                      <span><span class="acct-name">Cloud storage</span><span class="acct-domain">cloud.example.com</span></span>
+                      <span class="ring"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.9155"/><circle class="ring-fill" cx="18" cy="18" r="15.9155" stroke-dasharray="27 100"/></svg><span class="ring-num">08</span></span>
+                    </div>
+                    <div class="acct-bottom">
+                      <span class="acct-code">034 552</span>
+                      <span class="acct-actions"><span class="acct-action"><svg class="ico"><use href="#i-copy"/></svg></span><span class="acct-action"><svg class="ico"><use href="#i-edit"/></svg></span></span>
+                    </div>
+                  </div>
+                </div>
+                <span class="fab"><svg class="ico"><use href="#i-plus"/></svg></span>
+                <div class="tabbar">
+                  <span class="tab tab--active"><svg class="ico"><use href="#i-doc"/></svg><span>2FA</span></span>
+                  <span class="tab"><svg class="ico"><use href="#i-lock"/></svg><span>Passwords</span></span>
+                  <span class="tab"><svg class="ico"><use href="#i-gear"/></svg><span>Setting</span></span>
+                </div>
+              </div>
+            </div>
+            <span class="badge badge-1" aria-hidden="true"><span>1</span></span>
+            <span class="badge badge-2" aria-hidden="true"><span>2</span></span>
+            <span class="badge badge-3" aria-hidden="true"><span>3</span></span>
+            <span class="badge badge-4" aria-hidden="true"><span>4</span></span>
+          </div>
+
+          <ol class="callouts">
+            <li class="callout callout--left glass"><span class="leader" aria-hidden="true"></span><h3>Find an account</h3><p>Search by a familiar name.</p></li>
+            <li class="callout callout--left glass"><span class="leader" aria-hidden="true"></span><h3>Recognise the service</h3><p>Icons and domains add context.</p></li>
+            <li class="callout callout--right glass"><span class="leader" aria-hidden="true"></span><h3>See the remaining time</h3><p>A countdown ring beside each account.</p></li>
+            <li class="callout callout--right glass"><span class="leader" aria-hidden="true"></span><h3>Copy the code</h3><p>One tap. The clipboard clears itself after 30 seconds.</p></li>
+          </ol>
+        </div>
+
+        <p class="intent"><span><b>Add accounts four ways:</b> scan a QR code, upload a photo, enter the key manually, or import Google Authenticator transfer codes.</span></p>
+      </div>
+    </section>
+
+    <!-- Structure — reference: "Structure & flow" -->
+    <section class="section" id="structure" aria-labelledby="structure-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Authenticator / structure</p>
+          <h2 class="h2" id="structure-title">Three tabs, one direct path</h2>
+          <p class="lead">Codes, passwords and settings each have their own place.</p>
+        </div>
+
+        <div class="tree">
+          <div class="node node--root glass">
+            <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            Authenticator
+            <span class="wire wire--root" aria-hidden="true"></span>
+          </div>
+          <ul class="branches">
+            <li class="branch">
+              <span class="wire wire--up" aria-hidden="true"></span>
+              <div class="node glass">
+                <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                2FA
+                <span class="wire wire--down" aria-hidden="true"></span>
+              </div>
+              <ul class="leaf glass">
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span>Codes</li>
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-plus-circle"/></svg></span>Add account</li>
+              </ul>
+            </li>
+            <li class="branch">
+              <span class="wire wire--up" aria-hidden="true"></span>
+              <div class="node glass">
+                <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-folder"/></svg></span>
+                Passwords
+                <span class="wire wire--down" aria-hidden="true"></span>
+              </div>
+              <ul class="leaf glass">
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span>Categories</li>
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>Favourites</li>
+              </ul>
+            </li>
+            <li class="branch">
+              <span class="wire wire--up" aria-hidden="true"></span>
+              <div class="node glass">
+                <span class="glass-tile"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-gear"/></svg></span>
+                Settings
+                <span class="wire wire--down" aria-hidden="true"></span>
+              </div>
+              <ul class="leaf glass">
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-cloud-up"/></svg></span>Backup</li>
+                <li><span class="leaf-icon"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg></span>Import &amp; Export</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <ol class="flow" aria-label="Daily use">
+          <li><span class="orb"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-shield"/></svg></span>Open 2FA</li>
+          <li><span class="orb"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-search"/></svg></span>Find account</li>
+          <li><span class="orb"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-grid"/></svg></span>Read code</li>
+          <li><span class="orb"><svg class="ico ico--grad" aria-hidden="true"><use href="#i-copy"/></svg></span>Copy code</li>
+        </ol>
+        <p class="caption">A direct path for daily use, with account management kept in its own area.</p>
+      </div>
+    </section>
+
+    <!-- Annotated backup screen — reference: "Backup controls" -->
+    <section class="section" id="backup" aria-labelledby="backup-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Authenticator / backup</p>
+          <h2 class="h2" id="backup-title">Backup controls</h2>
+          <p class="lead">Visible choices for the information you keep. Backups are encrypted with your password and saved where you choose.</p>
+        </div>
+
+        <div class="stage stage--backup">
+          <div class="phone" role="img" aria-label="The app's Backup screen: a Sync and Backup master switch, switches for authenticator codes, logins, credit cards, notes and identities, an orange Backup to Drive or Files button and a blue Export CSV button">
+            <div class="phone-bezel">
+              <div class="screen screen--white">
+                <div class="island"></div>
+                <div class="status">
+                  <span class="status-time">9:41</span>
+                  <svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg>
+                </div>
+                <div class="app-top"><svg class="ico"><use href="#i-back"/></svg><span class="app-top-title">Backup</span></div>
+                <div class="bk-body">
+                  <div class="bk-master">
+                    <span class="bk-cloud"><svg class="ico"><use href="#i-cloud-up"/></svg></span>
+                    <span class="bk-master-title">Sync &amp; Backup your All Data</span>
+                    <span class="switch switch--on"></span>
+                  </div>
+                  <ul class="bk-list">
+                    <li class="bk-row"><svg class="ico c-blue"><use href="#i-shield"/></svg><span><span class="bk-row-name">Authenticator codes</span><span class="bk-row-count">(08)</span></span><span class="switch switch--on"></span></li>
+                    <li class="bk-row"><svg class="ico c-blue"><use href="#i-person"/></svg><span><span class="bk-row-name">Login</span><span class="bk-row-count">(12)</span></span><span class="switch switch--on"></span></li>
+                    <li class="bk-row"><svg class="ico c-orange"><use href="#i-card"/></svg><span><span class="bk-row-name">Credit Card</span><span class="bk-row-count">(02)</span></span><span class="switch"></span></li>
+                    <li class="bk-row"><svg class="ico c-violet"><use href="#i-note"/></svg><span><span class="bk-row-name">Notes</span><span class="bk-row-count">(05)</span></span><span class="switch switch--on"></span></li>
+                    <li class="bk-row"><svg class="ico c-teal"><use href="#i-id"/></svg><span><span class="bk-row-name">Identities</span><span class="bk-row-count">(01)</span></span><span class="switch"></span></li>
+                  </ul>
+                  <div class="app-btn app-btn--orange"><span>Backup to Drive or Files</span></div>
+                  <div class="app-btn app-btn--blue"><span>Export CSV</span></div>
+                </div>
+              </div>
+            </div>
+            <span class="badge badge-1" aria-hidden="true"><span>1</span></span>
+            <span class="badge badge-2" aria-hidden="true"><span>2</span></span>
+            <span class="badge badge-3" aria-hidden="true"><span>3</span></span>
+            <span class="badge badge-4" aria-hidden="true"><span>4</span></span>
+          </div>
+
+          <ol class="callouts">
+            <li class="callout callout--left glass"><span class="leader" aria-hidden="true"></span><h3>Choose what to include</h3><p>Separate switches for codes, logins, cards, notes and identities.</p></li>
+            <li class="callout callout--left glass"><span class="leader" aria-hidden="true"></span><h3>Keep actions distinct</h3><p>The encrypted backup and the CSV export are separate buttons.</p></li>
+            <li class="callout callout--right glass"><span class="leader" aria-hidden="true"></span><h3>Review sync status</h3><p>One master switch keeps an encrypted backup up to date in a folder you pick.</p></li>
+            <li class="callout callout--right glass"><span class="leader" aria-hidden="true"></span><h3>Access export</h3><p>CSV export of logins is its own option, behind a warning.</p></li>
+          </ol>
+        </div>
+
+        <p class="intent"><span><b>Encryption:</b> AES-256-GCM with PBKDF2-HMAC-SHA256 (600,000 iterations). Restoring shows a preview first.</span></p>
+      </div>
+    </section>
+
+    <!-- Privacy points — reference: "Designed around clarity" -->
+    <section class="section" id="security" aria-labelledby="security-title">
+      <div class="container split">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Authenticator / privacy</p>
+            <h2 class="h2" id="security-title">Designed around privacy</h2>
+            <p class="lead">Your codes and vault stay on your phone, protected by Android itself.</p>
+          </div>
+          <ul class="points">
+            <li class="point">
+              <span class="flat-tile"><svg class="ico" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
+              <div><h3>Offline by design</h3><p>No internet permission, no account and no servers. Nothing can leave your phone.</p></div>
+            </li>
+            <li class="point">
+              <span class="flat-tile"><svg class="ico" aria-hidden="true"><use href="#i-fingerprint"/></svg></span>
+              <div><h3>Locked with Android</h3><p>Open the app with your fingerprint, face or screen lock, enforced by the Android Keystore.</p></div>
+            </li>
+            <li class="point">
+              <span class="flat-tile"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <div><h3>Encrypted on the device</h3><p>Secret keys and vault items are encrypted with AES-256-GCM.</p></div>
+            </li>
+            <li class="point">
+              <span class="flat-tile"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg></span>
+              <div><h3>Hidden when you leave</h3><p>Codes hide as soon as the app goes to the background. Screenshots are blocked and copied codes clear after 30 seconds.</p></div>
+            </li>
+          </ul>
+          <a class="text-link" href="privacy.html">Read the privacy policy <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+
+        <div class="split-art">
+          <div class="phone" role="img" aria-label="The app's lock prompt: Lock Authenticator with Password, with Skip and Use Password buttons">
+            <div class="phone-bezel">
+              <div class="screen screen--white">
+                <div class="island"></div>
+                <div class="status">
+                  <span class="status-time">9:41</span>
+                  <svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg>
+                </div>
+                <div class="onb onb--lock">
+                  <img src="assets/img/onboard-backup.svg" alt="" width="240" height="200">
+                  <div class="onb-title">Sync &amp; Backup</div>
+                  <div class="onb-sub">Back up everything with your own password — no account needed</div>
+                  <div class="dots"><i></i><i></i><i class="on"></i></div>
+                  <div class="onb-next"><span>Next</span></div>
+                </div>
+                <div class="scrim"></div>
+                <div class="dialog">
+                  <div class="dialog-title">Lock Authenticator with Password</div>
+                  <div class="dialog-body">Use your phone's PIN, pattern, password or fingerprint to open the Authenticator and keep your information safe</div>
+                  <div class="dialog-actions"><span class="dialog-skip">Skip</span><span class="dialog-use">Use Password</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Onboarding — reference: "From first use to daily access" -->
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">Authenticator / first use</p>
+          <h2 class="h2" id="start-title">From first use to daily access</h2>
+          <p class="lead">Three short screens, then an optional lock that uses your phone's own PIN or fingerprint.</p>
+        </div>
+        <ul class="gallery">
+          <li>
+            <div class="phone" role="img" aria-label="Welcome screen: Secure Your Account">
+              <div class="phone-bezel">
+                <div class="screen screen--white">
+                  <div class="island"></div>
+                  <div class="status"><span class="status-time">9:41</span><svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg></div>
+                  <div class="onb">
+                    <img src="assets/img/onboard-secure.svg" alt="" width="240" height="200">
+                    <div class="onb-title">Secure Your Account</div>
+                    <div class="onb-sub">Secure all your accounts by 2FA Authenticator</div>
+                    <div class="dots"><i class="on"></i><i></i><i></i></div>
+                    <div class="onb-next"><span>Next</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="gallery-caption">Account protection</span>
+          </li>
+          <li>
+            <div class="phone" role="img" aria-label="Welcome screen: Protect Your Passwords">
+              <div class="phone-bezel">
+                <div class="screen screen--white">
+                  <div class="island"></div>
+                  <div class="status"><span class="status-time">9:41</span><svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg></div>
+                  <div class="onb">
+                    <img src="assets/img/onboard-passwords.svg" alt="" width="240" height="200">
+                    <div class="onb-title">Protect Your Passwords</div>
+                    <div class="onb-sub">Keep logins, cards and notes encrypted on this device</div>
+                    <div class="dots"><i></i><i class="on"></i><i></i></div>
+                    <div class="onb-next"><span>Next</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="gallery-caption">Saved passwords</span>
+          </li>
+          <li>
+            <div class="phone" role="img" aria-label="Welcome screen: Sync and Backup">
+              <div class="phone-bezel">
+                <div class="screen screen--white">
+                  <div class="island"></div>
+                  <div class="status"><span class="status-time">9:41</span><svg class="status-icons" viewBox="0 0 60 12"><use href="#i-status"/></svg></div>
+                  <div class="onb">
+                    <img src="assets/img/onboard-backup.svg" alt="" width="240" height="200">
+                    <div class="onb-title">Sync &amp; Backup</div>
+                    <div class="onb-sub">Back up everything with your own password — no account needed</div>
+                    <div class="dots"><i></i><i></i><i class="on"></i></div>
+                    <div class="onb-next"><span>Next</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="gallery-caption">Sync and backup</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="cta glass">
+          <img src="assets/img/logo.svg" alt="" width="88" height="88">
+          <div>
+            <h2 class="h2" id="download-title">Download Authenticator</h2>
+            <p>Version 1.0.1 · 25 MB · Android 8.0 or later. Free, with no ads and no account.</p>
+            <p class="support">Coming soon to Google Play. Questions or feedback? Email <a href="mailto:support@omaykan.com">support@omaykan.com</a>.</p>
+          </div>
+          <a class="btn btn--primary" href="downloads/authenticator-1.0.1.apk" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download APK
+          </a>
+        </div>
+
+        <div class="install-grid">
+          <div class="install glass">
+            <h3>Install in three steps</h3>
+            <ol class="steps">
+              <li>Tap <b>Download APK</b> on your Android phone, then open the downloaded file.</li>
+              <li>If Android asks, allow your browser to install unknown apps.</li>
+              <li>Tap <b>Install</b>. Google Play Protect may offer to scan the app first, which is normal for apps installed from outside the Play Store.</li>
+            </ol>
+          </div>
+          <div class="install glass">
+            <h3>Check the download</h3>
+            <p>SHA-256 of <code>authenticator-1.0.1.apk</code>:</p>
+            <p class="hash">f316836ddba9af2df75480d43674ad4bee4b9a7235a2bba6ac017605cb61b9b1</p>
+            <p>Signing certificate SHA-256:</p>
+            <p class="hash">40:6C:DB:91:E4:C3:B3:95:B7:E5:3B:2B:12:F3:92:5A:64:20:F5:A1:20:F0:0D:70:32:43:87:97:97:6B:66:BC</p>
+            <p class="fine">Android only installs updates signed with this same certificate, so later versions from this page update the app in place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="34" height="34">Authenticator</a>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#backup">Backup</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+      </ul>
+      <p class="footer-note">© 2026 Authenticator. This website uses no cookies, analytics or external resources.</p>
+    </div>
+  </footer>
+</body>
+</html>

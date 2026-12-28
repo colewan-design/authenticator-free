@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy Policy — Authenticator</title>
+  <meta name="description" content="Authenticator's privacy policy: no account, no servers, no ads, analytics or tracking. Everything stays on your device.">
+  <meta name="theme-color" content="#1268FF">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true"><span class="swoosh swoosh--a"></span><span class="swoosh swoosh--b"></span></div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="34" height="34">Authenticator</a>
+        <ul class="nav-links">
+          <li><a href="./#features">Features</a></li>
+          <li><a href="./#backup">Backup</a></li>
+          <li><a href="./#security">Security</a></li>
+          <li><a href="privacy.html" aria-current="page">Privacy policy</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="./#download">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="doc-hero" aria-labelledby="policy-title">
+      <div class="container">
+        <p class="eyebrow">Authenticator / privacy policy</p>
+        <h1 class="display" id="policy-title">Privacy Policy</h1>
+        <p class="lead">Authenticator is an offline two-factor authentication app. This policy describes what the app does with information on your device.</p>
+        <p class="updated">Last updated: 23 December 2026</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <article class="doc glass">
+        <h2>Summary</h2>
+        <ul class="summary">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>No account, sign-up or login.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>No servers. The app does not request internet access, so it cannot send data anywhere.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>No advertising, analytics, crash reporting or tracking.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Everything stays on your device unless you export a backup file yourself.</span></li>
+        </ul>
+
+        <h2>Information stored on your device</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Data</th><th scope="col">Where</th><th scope="col">Protection</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Data">Secret keys of your accounts</td><td data-label="Where">App-private database</td><td data-label="Protection">AES-256-GCM, key protected by the Android Keystore</td></tr>
+              <tr><td data-label="Data">Saved logins, credit cards, notes and identities (everything you type into them)</td><td data-label="Where">App-private database</td><td data-label="Protection">AES-256-GCM, key protected by the Android Keystore</td></tr>
+              <tr><td data-label="Data">Account labels (issuer, account name), item names, colour, icon, category, order, HOTP counter</td><td data-label="Where">App-private database</td><td data-label="Protection">Android app sandbox and device encryption</td></tr>
+              <tr><td data-label="Data">Deleted accounts and items ("Recently Deleted")</td><td data-label="Where">App-private database, removed after 30 days</td><td data-label="Protection">Same encryption as above</td></tr>
+              <tr><td data-label="Data">Settings (theme, lock timeout, sort order, …)</td><td data-label="Where">App-private preferences</td><td data-label="Protection">Android app sandbox</td></tr>
+              <tr><td data-label="Data">One-time codes</td><td data-label="Where">Not stored</td><td data-label="Protection">Generated on demand in memory</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The app's data is excluded from Android cloud backup and device-to-device transfer.</p>
+
+        <h2>Permissions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Permission</th><th scope="col">Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Permission">Camera</td><td data-label="Why">Only while the QR scanner is open, to read setup QR codes. Frames are analysed in memory by an on-device model bundled with the app. They are never saved or uploaded.</td></tr>
+              <tr><td data-label="Permission">Biometric / fingerprint</td><td data-label="Why">To let Android verify your identity for the optional app lock. The app never receives your biometric data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The app does not request storage, location, contacts, phone, microphone or network permissions.</p>
+
+        <h2>Files and images</h2>
+        <ul>
+          <li><strong>QR import from an image:</strong> the image you pick in Android's photo picker is read once in memory to find a QR code. It is not copied or kept.</li>
+          <li><strong>Backups:</strong> when you export, you choose where Android saves the encrypted file. With "Sync &amp; Backup" turned on, the app keeps one encrypted backup file updated in the folder you picked. If that folder belongs to a cloud service (for example Google Drive), that service's own app uploads it under its own privacy policy. When you restore, you choose the file to read. The app only accesses the files and folder you select.</li>
+          <li><strong>CSV export:</strong> only when you explicitly request it, the app writes your saved logins to a plain-text CSV file at the location you choose.</li>
+        </ul>
+
+        <h2>Clipboard</h2>
+        <p>When you copy a code, it is marked as sensitive (Android 13+ hides its preview) and cleared after 30 seconds if it is still on the clipboard.</p>
+
+        <h2>Third-party components</h2>
+        <p>The app includes open-source and Google libraries (AndroidX, Jetpack Compose, Room, Hilt, CameraX, ZXing, and the bundled ML Kit barcode-scanning model). ML Kit contains a usage-logging component from Google. Because the app has no internet permission, it cannot transmit anything. Service logos (Simple Icons, CC0) and the Poppins font are bundled, so no images or fonts are ever downloaded.</p>
+
+        <h2>Children</h2>
+        <p>The app collects no personal information from anyone, including children.</p>
+
+        <h2>Your control</h2>
+        <ul>
+          <li>Delete individual accounts in the app.</li>
+          <li>Erase all data with <strong>Settings → Reset application data</strong>, or by uninstalling the app.</li>
+          <li>Exported backup files are yours to keep or delete.</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, the updated version will be included in the app and published on this page.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this policy can be sent to <a href="mailto:support@omaykan.com">support@omaykan.com</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="./"><img src="assets/img/logo.svg" alt="" width="34" height="34">Authenticator</a>
+      <ul class="footer-links">
+        <li><a href="./#features">Features</a></li>
+        <li><a href="./#backup">Backup</a></li>
+        <li><a href="./#security">Security</a></li>
+        <li><a href="privacy.html" aria-current="page">Privacy policy</a></li>
+      </ul>
+      <p class="footer-note">© 2026 Authenticator. This website uses no cookies, analytics or external resources.</p>
+    </div>
+  </footer>
+</body>
+</html>

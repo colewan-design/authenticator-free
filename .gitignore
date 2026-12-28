@@ -1,0 +1,29 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+/dist/
+.kotlin/
+
+# Rebuildable render output (store-listing/video/README.md rebuilds both)
+/store-listing/video/frames/
+/store-listing/video/soundtrack.wav
+
+# Blender autosaves and Python caches
+*.blend1
+__pycache__/
+
+# Website build tooling
+node_modules/
+/web/.cache/
